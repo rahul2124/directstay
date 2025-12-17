@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: signin-service
+          uri: lb://signin-service
+          predicates:
+            - Path=/auth/**
+
+        - id: property-service
+          uri: lb://property-service
+          predicates:
+            - Path=/property/**
+
+        - id: search-service
+          uri: lb://search-service
+          predicates:
+            - Path=/search/**
+
+        - id: media-service
+          uri: lb://media-service
+          predicates:
+            - Path=/media/**
+
+        - id: contact-service
+          uri: lb://contact-service
+          predicates:
+            - Path=/contact/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
